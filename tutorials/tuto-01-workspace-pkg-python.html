@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 1 · Workspace &amp; paquet Python · Nexus Forge Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html">
+        <span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span>
+        <span class="logo-sub">Keba Faye, Founder</span>
+      </a>
+      <nav class="nav-main" aria-label="Navigation">
+        <a href="../index.html">Accueil</a>
+        <a href="index.html">Tutoriels</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden>
+      <a href="../index.html">Accueil</a>
+      <a href="index.html">Tutoriels</a>
+    </div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 1</p>
+    <article class="tutorial-article">
+      <h1>Workspace, colcon et premier paquet Python</h1>
+      <p class="tutorial-meta"><span>Réf. ROS 2 Jazzy</span> · <span>~25 min</span></p>
+      <p class="lead">Vous allez créer un <strong>workspace</strong> avec <code>colcon</code>, générer un paquet <code>ament_python</code>, écrire un nœud minimal en <code>rclpy</code>, compiler et lancer avec <code>ros2 run</code>. C’est la base de tout projet ROS&nbsp;2.</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package.html">Creating your first package</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html">Publisher / subscriber Python</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html">Colcon tutorial</a></li>
+      </ul>
+
+      <h2>Prérequis</h2>
+      <ul>
+        <li>Ubuntu 24.04 avec ROS 2 Jazzy installé (méta-paquet <code>ros-jazzy-desktop</code> ou minimal + outils).</li>
+        <li>Dans chaque terminal : <code>source /opt/ros/jazzy/setup.bash</code> (ou ajout dans <code>~/.bashrc</code>).</li>
+        <li>Outils : <code>sudo apt install python3-colcon-common-extensions</code> si besoin.</li>
+      </ul>
+
+      <h2>Étapes</h2>
+      <ol class="steps">
+        <li>
+          <strong>Créer l’arborescence du workspace</strong>
+          <pre class="code-block"><code>mkdir -p ~/nexus_ws/src
+cd ~/nexus_ws</code></pre>
+        </li>
+        <li>
+          <strong>Générer un paquet Python</strong> nommé <code>nexus_tutorial_py</code> avec dépendances explicites :
+          <pre class="code-block"><code>cd ~/nexus_ws/src
+ros2 pkg create --build-type ament_python nexus_tutorial_py \
+  --dependencies rclpy std_msgs</code></pre>
+          <p>Structure utile : <code>nexus_tutorial_py/nexus_tutorial_py/</code> (modules Python), <code>package.xml</code>, <code>setup.py</code>, <code>setup.cfg</code>.</p>
+        </li>
+        <li>
+          <strong>Ajouter un nœud « talker »</strong> dans <code>nexus_tutorial_py/nexus_tutorial_py/talker.py</code> :
+          <pre class="code-block"><code>import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+class Talker(Node):
+    def __init__(self):
+        super().__init__('talker')
+        self.publisher = self.create_publisher(String, 'chatter', 10)
+        self.timer = self.create_timer(0.5, self.callback)
+        self.i = 0
+
+    def callback(self):
+        msg = String()
+        msg.data = f'Hello ROS 2: {self.i}'
+        self.publisher.publish(msg)
+        self.get_logger().info(f'Publishing: {msg.data}')
+        self.i += 1
+
+def main():
+    rclpy.init()
+    node = Talker()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()</code></pre>
+        </li>
+        <li>
+          <strong>Déclarer le point d’entrée</strong> dans <code>setup.py</code> (section <code>entry_points</code>) :
+          <pre class="code-block"><code>entry_points={
+    'console_scripts': [
+        'talker = nexus_tutorial_py.talker:main',
+    ],
+},</code></pre>
+        </li>
+        <li>
+          <strong>Compiler</strong> depuis la racine du workspace :
+          <pre class="code-block"><code>cd ~/nexus_ws
+colcon build --symlink-install
+source install/setup.bash</code></pre>
+          <div class="callout"><code>--symlink-install</code> évite de copier les fichiers Python à chaque modification (développement plus rapide).</div>
+        </li>
+        <li>
+          <strong>Exécuter</strong> :
+          <pre class="code-block"><code>ros2 run nexus_tutorial_py talker</code></pre>
+        </li>
+        <li>
+          <strong>Vérifier le graphe</strong> (autre terminal, workspace sourcé) :
+          <pre class="code-block"><code>ros2 topic list
+ros2 topic echo /chatter</code></pre>
+        </li>
+      </ol>
+
+      <h2>À retenir</h2>
+      <ul>
+        <li><strong>Overlay</strong> : après <code>source install/setup.bash</code>, vos paquets ont la priorité sur <code>/opt/ros/jazzy</code>.</li>
+        <li><strong>Paquet vs nœud</strong> : un paquet contient un ou plusieurs exécutables ; un nœud est une instance ROS 2 dans un processus.</li>
+      </ul>
+
+      <div class="callout warn"><strong>Piège fréquent :</strong> oublier de sourcer <code>install/setup.bash</code> après un <code>colcon build</code> — les commandes <code>ros2 run</code> ne trouvent pas le paquet.</div>
+
+      <p><a class="btn btn-primary" href="tuto-02-topics-services-actions.html">Suite · Tuto 2</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div>
+  </footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

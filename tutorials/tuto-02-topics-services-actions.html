@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 2 · Topics, services, actions · Nexus Forge Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html"><span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span><span class="logo-sub">Keba Faye, Founder</span></a>
+      <nav class="nav-main"><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 2</p>
+    <article class="tutorial-article">
+      <h1>Topics, services et actions</h1>
+      <p class="tutorial-meta"><span>Réf. Jazzy</span> · <span>~30 min</span></p>
+      <p class="lead">ROS 2 expose trois modèles d’interaction : <strong>topics</strong> (flux asynchrone, many-to-many), <strong>services</strong> (requête / réponse synchrone), <strong>actions</strong> (objectifs longs, feedback, annulation). Comprendre quand utiliser chacun conditionne toute l’architecture.</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html">Understanding services</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html">Understanding actions</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Understanding-ROS2-Quality-of-Service-Settings.html">QoS</a></li>
+      </ul>
+
+      <h2>Tableau comparatif</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Modèle</th><th>Cas d’usage</th><th>CLI utile</th></tr></thead>
+          <tbody>
+            <tr><td>Topic</td><td>Capteurs, flux vidéo, odométrie continue</td><td><code>ros2 topic list / echo / hz / info</code></td></tr>
+            <tr><td>Service</td><td>Requête ponctuelle : trigger, calcul court</td><td><code>ros2 service list / call / type</code></td></tr>
+            <tr><td>Action</td><td>Navigation vers pose, manipulation longue</td><td><code>ros2 action list / send_goal</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Étapes pratiques (CLI)</h2>
+      <ol class="steps">
+        <li>
+          <strong>Lancer un talker existant</strong> (après avoir sourcé ROS 2) :
+          <pre class="code-block"><code>ros2 run demo_nodes_cpp talker</code></pre>
+        </li>
+        <li>
+          <strong>Inspecter un topic</strong> :
+          <pre class="code-block"><code>ros2 topic list
+ros2 topic info /topic
+ros2 interface show std_msgs/msg/String</code></pre>
+        </li>
+        <li>
+          <strong>Services</strong> — exemple avec un nœud qui expose un service (voir tutoriels upstream pour un exemple complet) :
+          <pre class="code-block"><code>ros2 service list
+ros2 service type /nom_du_service</code></pre>
+        </li>
+        <li>
+          <strong>QoS</strong> : pour la donnée « capteur » souvent <em>best effort</em> ; pour commandes critiques souvent <em>reliable</em>. Un mismatch publisher/subscriber peut empêcher la connexion — utilisez <code>ros2 topic info</code> pour voir les profils.
+        </li>
+      </ol>
+
+      <h3>Exemple Python — service minimal (esquisse)</h3>
+      <p>Dans un paquet <code>ament_python</code>, après avoir ajouté la dépendance au package <code>example_interfaces</code> dans <code>package.xml</code> et <code>setup.py</code> :</p>
+      <pre class="code-block"><code># srv_server.py — esprit : AddTwoInts
+import rclpy
+from rclpy.node import Node
+from example_interfaces.srv import AddTwoInts
+
+class MinimalService(Node):
+    def __init__(self):
+        super().__init__('add_two_ints_server')
+        self.srv = self.create_service(AddTwoInts, 'add_two_ints', self.cb)
+
+    def cb(self, request, response):
+        response.sum = request.a + request.b
+        self.get_logger().info(f'{request.a} + {request.b} = {response.sum}')
+        return response
+
+def main():
+    rclpy.init()
+    rclpy.spin(MinimalService())
+    rclpy.shutdown()</code></pre>
+      <p>Appel depuis le terminal : <code>ros2 service call /add_two_ints example_interfaces/srv/AddTwoInts "{a: 2, b: 3}"</code></p>
+
+      <div class="callout"><strong>Action :</strong> Nav2 et MoveIt reposent massivement sur les actions — le tuto 7 abordera la chaîne Nav2 qui utilise des serveurs d’action pour les objectifs de navigation.</div>
+
+      <p><a class="btn btn-ghost" href="tuto-01-workspace-pkg-python.html">← Tuto 1</a> <a class="btn btn-primary" href="tuto-03-launch-parameters.html">Tuto 3 →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

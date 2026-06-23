@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nexus Forge Lab — robotique, automatique, estimation, IA embarquée ; tutoriels ROS 2, simulation, Nav2, ros2_control. Niveau recherche &amp; ingénierie (2026)." />
+  <title>Nexus Forge Lab · Robotics &amp; AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo logo-with-mark" href="index.html#accueil">
+        <img class="logo-mark" src="assets/images/nexus-forge-lab-logo.png" width="44" height="44" alt="Nexus Forge Lab" />
+        <span class="logo-text-block">
+          <span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span>
+          <span class="logo-sub">Keba Faye, Founder</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Navigation principale">
+        <a href="index.html#accueil">Accueil</a>
+        <a href="tutorials/index.html">Tutoriels</a>
+        <a href="index.html#journal">Journal</a>
+        <a href="pedagogie.html">Pédagogie</a>
+        <a href="fondements.html">Fondements</a>
+        <a href="index.html#stack-2026">Stack 2026</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden>
+      <a href="index.html#accueil">Accueil</a>
+      <a href="tutorials/index.html">Tutoriels</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="pedagogie.html">Pédagogie</a>
+      <a href="fondements.html">Fondements</a>
+      <a href="index.html#stack-2026">Stack 2026</a>
+    </div>
+  </header>
+
+  <div class="layout-doc" id="contenu">
+    <button type="button" class="sidebar-mobile-toggle" id="sidebar-toggle" aria-expanded="false" aria-controls="sidebar-panel">
+      Carte du labo (rubriques)
+    </button>
+    <aside class="sidebar sidebar--collapsible" id="sidebar-panel" aria-label="Navigation thématique">
+      <p class="sidebar-title">Parcours</p>
+      <div class="sidebar-block">
+        <h2>Système &amp; ROS 2</h2>
+        <ul>
+          <li><a href="tutorials/tuto-01-workspace-pkg-python.html">Workspace, colcon, premier paquet Python</a></li>
+          <li><a href="tutorials/tuto-02-topics-services-actions.html">Topics, services, actions</a></li>
+          <li><a href="tutorials/tuto-03-launch-parameters.html">Launch Python &amp; paramètres</a></li>
+          <li><a href="https://docs.ros.org/en/jazzy/">Documentation ROS 2 (Jazzy)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h2>Visualisation &amp; simulation</h2>
+        <ul>
+          <li><a href="tutorials/tuto-04-rviz2-tf.html">RViz2, TF2, frames</a></li>
+          <li><a href="tutorials/tuto-05-gazebo-gz-ros.html">Gazebo (gz) &amp; ros_gz</a></li>
+          <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/RViz-User-Guide/RViz-User-Guide.html">Guide RViz (doc)</a></li>
+          <li><a href="https://gazebosim.org/docs/harmonic/get_started/">Gazebo Harmonic</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h2>Contrôle &amp; plateformes</h2>
+        <ul>
+          <li><a href="tutorials/tuto-06-ros2-control.html">ros2_control &amp; diff-drive</a></li>
+          <li><a href="https://control.ros.org/master/index.html">ros2_control (doc)</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h2>Navigation &amp; SLAM</h2>
+        <ul>
+          <li><a href="tutorials/tuto-07-nav2-slam.html">Nav2 &amp; slam_toolbox (vue d’ensemble)</a></li>
+          <li><a href="https://navigation.ros.org/">Nav2</a></li>
+          <li><a href="https://github.com/SteveMacenski/slam_toolbox">slam_toolbox</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h2>Frameworks &amp; perception</h2>
+        <ul>
+          <li><a href="https://google-cartographer-ros.readthedocs.io/">Cartographer</a></li>
+          <li><a href="https://github.com/UZ-SLAMLab/ORB_SLAM3">ORB-SLAM3</a></li>
+          <li><a href="https://mujoco.org/">MuJoCo</a></li>
+        </ul>
+      </div>
+      <p class="sidebar-title">Pédagogie</p>
+      <div class="sidebar-block">
+        <h2>Apprendre efficacement</h2>
+        <ul>
+          <li><a href="pedagogie.html">Charte pédagogique &amp; objectifs</a></li>
+          <li><a href="index.html#pedagogie">Encart objectifs (accueil)</a></li>
+        </ul>
+      </div>
+      <p class="sidebar-title">Science</p>
+      <div class="sidebar-block">
+        <h2>Math · auto · IA</h2>
+        <ul>
+          <li><a href="fondements.html">Fiche scientifique (cinématique, biblio)</a></li>
+          <li><a href="index.html#fondements">Résumé — cartes thématiques</a></li>
+          <li><a href="https://arxiv.org/list/cs.RO/recent">cs.RO (robotique)</a></li>
+          <li><a href="https://www.sciencedirect.com/journal/annual-reviews-in-control">Annual Reviews in Control</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <section id="accueil" class="hero" style="max-width: none; padding-left: 0; padding-right: 0;">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Nexus Forge Lab</p>
+            <h1>Documentation vivante : <span class="gradient-text">ROS 2</span>, simulation et <span class="gradient-text">contrôle</span></h1>
+            <p class="lead">
+              Pont entre <strong>fondements</strong> (géométrie des corps rigides, estimation d’état, synthèse de commande, décision sous incertitude)
+              et <strong>mise en œuvre</strong> : ROS&nbsp;2, simulation physique, <strong>ros2_control</strong>, <strong>Nav2</strong>, perception — avec renvois vers la littérature et les docs normatives (référence stack 2026).
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="tutorials/tuto-01-workspace-pkg-python.html">Commencer le tuto 1</a>
+              <a class="btn btn-ghost" href="tutorials/index.html">Index des tutoriels</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit">
+              <div class="orbit-ring"></div>
+              <div class="orbit-core">rclpy</div>
+              <span class="sat s1">Nav2</span>
+              <span class="sat s2">gz</span>
+              <span class="sat s3">control</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bienvenue" style="padding: 0 0 2rem;">
+        <h2 class="section-head" style="margin: 0 0 0.75rem; font-size: 1.35rem;">Bienvenue dans le labo</h2>
+        <p style="color: var(--text-muted); max-width: 48rem; margin: 0;">
+          Ce site structure le savoir comme un <strong>journal de bord technique</strong> : rubriques latérales (système, viz/simu, contrôle, navigation),
+          tutoriels détaillés avec commandes et extraits de code, et tableau des mises à jour. L’objectif est la <strong>reproductibilité</strong> : chaque étape indique quoi installer,
+          comment vérifier, et où lire la source normative (docs.ros.org, projet Nav2, Gazebo, etc.). La section <a href="#fondements">Fondements scientifiques</a> résume les domaines ; la <a href="fondements.html">fiche détaillée</a> donne équations (cinématique différentielle), schéma de commande et bibliographie commentée.
+        </p>
+      </section>
+
+      <section id="pedagogie" class="section section-alt" style="margin-top: 0.5rem; padding: 1.75rem 0; border-radius: var(--radius);">
+        <div style="max-width: 52rem;">
+          <h2 style="margin: 0 0 0.75rem; font-size: 1.25rem;">Pédagogie — objectifs réalistes</h2>
+          <p style="color: var(--text-muted); margin: 0 0 1rem;">
+            Comprendre « toute la robotique moderne » à 100 % n’est pas un objectif tenable : le domaine est trop vaste. En revanche, <strong>maîtriser le socle ROS&nbsp;2</strong> (outils, frameworks listés ici) et savoir où lire pour la suite est un objectif <strong>atteignable</strong> avec pratique + projets.
+          </p>
+          <ul style="margin: 0 0 1rem; padding-left: 1.2rem; color: var(--text-muted); line-height: 1.65;">
+            <li><strong>ROS &amp; frameworks du site :</strong> parcours 1–7 + expérimentation machine — niveau ingénieur intégration solide si vous refaites les tutos et un mini-projet (simu ou robot documenté).</li>
+            <li><strong>Robotique moderne au sens large :</strong> manipulation avancée, apprentissage profond embarqué, nouveaux robots — il faut des modules ou projets <em>en plus</em> de ce lab.</li>
+          </ul>
+          <a class="btn btn-primary" href="pedagogie.html">Charte pédagogique complète (prérequis, tableau par tuto, limites)</a>
+        </div>
+      </section>
+
+      <section id="journal">
+        <h2 style="margin: 0 0 0.5rem; font-size: 1.35rem;">Journal du site</h2>
+        <p style="color: var(--text-muted); margin: 0 0 0.75rem; font-size: 0.95rem;">Chronologie des thèmes couverts — même esprit qu’un carnet de progression, version pro.</p>
+        <div class="journal-table-wrap">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Rubrique</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2026-04</td>
+                <td><a href="tutorials/index.html">Tutoriels</a></td>
+                <td>Ouverture du parcours 7 chapitres : workspace → Nav2 / SLAM (aperçu opérationnel).</td>
+              </tr>
+              <tr>
+                <td>2026-04</td>
+                <td>Simulation</td>
+                <td>Fiche Gazebo Harmonic + pont <code>ros_gz</code> : scène, topics, bonnes pratiques.</td>
+              </tr>
+              <tr>
+                <td>2026-04</td>
+                <td>Contrôle</td>
+                <td>Introduction <code>ros2_control</code> : resource manager, controllers, base différentielle.</td>
+              </tr>
+              <tr>
+                <td>2026-04</td>
+                <td>Visualisation</td>
+                <td>RViz2 : fixed frame, TF, plugins essentiels pour déboguer la stack robot.</td>
+              </tr>
+              <tr>
+                <td>2026-04</td>
+                <td>ROS 2 core</td>
+                <td>Topics, services, actions ; lancement XML/Python ; paramètres et exécution multi-process.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="parcours">
+        <h2 style="margin: 0 0 0.75rem; font-size: 1.35rem;">Parcours pédagogique</h2>
+        <p style="color: var(--text-muted); margin: 0 0 1rem; max-width: 48rem;">Suivez l’ordre pour une montée en puissance cohérente. Chaque page contient objectifs, prérequis, étapes numérotées et pièges courants.</p>
+        <div class="tutorial-grid">
+          <article class="tutorial-card">
+            <h3>1 · Workspace &amp; paquet Python</h3>
+            <p><code>colcon</code>, arborescence <code>src/</code>, premier nœud <code>rclpy</code>, build et <code>ros2 run</code>.</p>
+            <a class="btn btn-primary" href="tutorials/tuto-01-workspace-pkg-python.html">Ouvrir</a>
+          </article>
+          <article class="tutorial-card">
+            <h3>2 · Topics, services, actions</h3>
+            <p>Modèle de communication ROS 2, QoS, exemples CLI et nœuds Python.</p>
+            <a class="btn btn-primary" href="tutorials/tuto-02-topics-services-actions.html">Ouvrir</a>
+          </article>
+          <article class="tutorial-card">
+            <h3>3 · Launch &amp; paramètres</h3>
+            <p>Fichiers <code>.launch.py</code>, remappings, fichiers YAML, namespaces.</p>
+            <a class="btn btn-primary" href="tutorials/tuto-03-launch-parameters.html">Ouvrir</a>
+          </article>
+          <article class="tutorial-card">
+            <h3>4 · RViz2 &amp; TF2</h3>
+            <p>Frames, arbre TF, affichage RobotModel, LaserScan, axes de débogage.</p>
+            <a class="btn btn-primary" href="tutorials/tuto-04-rviz2-tf.html">Ouvrir</a>
+          </article>
+          <article class="tutorial-card">
+            <h3>5 · Gazebo (gz) &amp; ros_gz</h3>
+            <p>Lancer la simu, ponts de topics, horloge simulée, liens vers la doc Harmonic.</p>
+            <a class="btn btn-primary" href="tutorials/tuto-05-gazebo-gz-ros.html">Ouvrir</a>
+          </article>
+          <article class="tutorial-card">
+            <h3>6 · ros2_control</h3>
+            <p>Hardware interfaces, contrôleurs, chaîne pour robot à roues (concept + commandes).</p>
+            <a class="btn btn-primary" href="tutorials/tuto-06-ros2-control.html">Ouvrir</a>
+          </article>
+          <article class="tutorial-card">
+            <h3>7 · Nav2 &amp; SLAM</h3>
+            <p>Cartographie, localisation, pile Nav2, slam_toolbox — vue d’ensemble et ordre des nœuds.</p>
+            <a class="btn btn-primary" href="tutorials/tuto-07-nav2-slam.html">Ouvrir</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="fondements" class="section section-alt" style="margin-top: 2rem; padding: 2.5rem 0; border-top: 1px solid var(--border);">
+        <div style="max-width: 52rem;">
+          <h2 style="margin: 0 0 0.75rem; font-size: 1.35rem;">Fondements scientifiques — niveau visé</h2>
+          <p style="color: var(--text-muted); margin: 0 0 1.5rem;">
+            Les tutoriels couvrent l’<strong>ingénierie système</strong> (intégration logicielle). La recherche et le déploiement avancés supposent en parallèle les corps ci-dessous — c’est ce qui distingue un opérateur de chaîne d’un contributeur en <strong>robotique algorithmique</strong>.
+          </p>
+          <div class="card-grid" style="margin-bottom: 1.25rem;">
+            <div class="card">
+              <h3>Mathématiques &amp; géométrie</h3>
+              <p>Groupes de Lie <strong>SE(3)</strong>, <strong>SO(3)</strong> ; représentations de rotation (matrices, quaternions, angles d’Euler) ; <strong>cinématique différentielle</strong> et <strong>jacobienne</strong> (manipulateurs et mobile bases) ; optimisation convexe et moindres carrés pour <strong>SLAM</strong> par graphe de poses ; géométrie différentielle pour planification sur variétés.</p>
+            </div>
+            <div class="card">
+              <h3>Signaux &amp; estimation</h3>
+              <p>Filtre de <strong>Kalman</strong> (linéaire), EKF / UKF pour non-linéarités ; association données–pistes ; horodatage et synchronisation multi-capteurs ; limites de bruit et matrices de covariance dans la fusion <strong>IMU–odométrie–vision</strong>.</p>
+            </div>
+            <div class="card">
+              <h3>Automatique &amp; contrôle</h3>
+              <p>Stabilité (Lyapunov), réponse en fréquence ; <strong>PID</strong> et saturations ; <strong>LQR</strong> pour systèmes linéarisés ; introduction <strong>MPC</strong> (commande prédictive sous contraintes) pour robots sous actuation limitée ; retard et échantillonnage en boucle fermée.</p>
+            </div>
+            <div class="card">
+              <h3>Robotique &amp; planification</h3>
+              <p>Planification géométrique (<strong>A*</strong>, <strong>Dijkstra</strong>, échantillonnage <strong>RRT*</strong>) ; champs de coûts et incertitude ; évitement dynamique ; interaction avec Nav2 (global / local planner) vue comme compromis algorithmique, pas seulement comme réglage YAML.</p>
+            </div>
+            <div class="card">
+              <h3>IA &amp; perception</h3>
+              <p>Pipeline <strong>classique</strong> (segmentation géométrique, descripteurs) vs <strong>apprentissage</strong> (détection, segmentation sémantique, depth) ; contraintes <strong>temps réel</strong> et embarqué ; sim-to-real ; intégration ROS 2 (<code>vision_msgs</code>, ponts PyTorch / ONNX selon architecture).</p>
+            </div>
+            <div class="card">
+              <h3>Critère de « haut niveau »</h3>
+              <p>Être capable de <strong>lier</strong> une équation (modèle, covariance, coût) à un topic ou un paramètre dans la stack ; de juger la <strong>cohérence</strong> TF / horloge / bruit ; et de lire une preuve ou un article cs.RO sans se limiter au tutoriel applicatif.</p>
+            </div>
+          </div>
+          <p class="footnote" style="margin: 0;">Les chapitres 1–7 du labo posent les <strong>outils</strong> ; les cartes ci-dessus en sont le <strong>langage théorique</strong>. Suite : <a href="fondements.html">fondements scientifiques — cinématique, schéma Nav2 ↔ ros2_control, bibliographie</a>.</p>
+        </div>
+      </section>
+
+      <section id="stack-2026" class="stack-section" style="border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 2.5rem;">
+        <header class="section-head">
+          <h2>Stack recommandée · 2026</h2>
+          <p>Référence principale : Ubuntu 24.04 LTS + ROS 2 Jazzy. Vérifiez les paquets binaires pour votre distro avant de reproduire les commandes <code>apt install</code>.</p>
+        </header>
+        <div class="stack-cards">
+          <article class="stack-card highlight">
+            <h3>Système &amp; ROS 2</h3>
+            <dl>
+              <dt>OS</dt><dd>Ubuntu 24.04 LTS (Noble)</dd>
+              <dt>ROS 2</dt><dd>Jazzy Jalisco (LTS)</dd>
+              <dt>Python</dt><dd>3.12</dd>
+              <dt>Build</dt><dd>colcon, ament_cmake / ament_python</dd>
+            </dl>
+          </article>
+          <article class="stack-card">
+            <h3>Simulation &amp; viz</h3>
+            <dl>
+              <dt>Simulateur</dt><dd>Gazebo Harmonic (gz-sim)</dd>
+              <dt>Visualisation</dt><dd>RViz2, Foxglove Studio (rosbag2)</dd>
+              <dt>Outils</dt><dd>rqt, ros2 bag, ros2 topic hz</dd>
+            </dl>
+          </article>
+          <article class="stack-card">
+            <h3>Alternative LTS</h3>
+            <dl>
+              <dt>OS</dt><dd>Ubuntu 22.04</dd>
+              <dt>ROS 2</dt><dd>Humble Hawksbill</dd>
+              <dt>Python</dt><dd>3.10</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="footnote">Plateforme de contrôle recommandée dans l’écosystème ROS 2 : <strong>ros2_control</strong> (générique, temps réel possible avec bon middleware). Pour la navigation autonome mobile : <strong>Nav2</strong>. Pour la manipulation : <strong>MoveIt 2</strong> (voir doc officielle après maîtrise de TF et ros2_control).</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Nexus Forge Lab</strong> — Robotics &amp; Artificial Intelligence</p>
+      <p class="footer-founder">Keba Faye, Founder</p>
+      <p class="footer-tagline">Hub pédagogique &amp; technique · math · auto · IA · ROS&nbsp;2</p>
+      <p class="footer-meta">Tutoriels indicatifs — toujours se référer aux documentations officielles pour les versions exactes.</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 6 · ros2_control · Nexus Forge Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html"><span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span><span class="logo-sub">Keba Faye, Founder</span></a>
+      <nav class="nav-main"><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 6</p>
+    <article class="tutorial-article">
+      <h1>ros2_control — plateforme de contrôle</h1>
+      <p class="tutorial-meta"><span>ros2_control</span> · <span>~40 min</span></p>
+      <p class="lead"><strong>ros2_control</strong> est la pile de contrôle standard ROS&nbsp;2 : elle sépare <strong>hardware interfaces</strong> (drivers moteurs, CAN, EtherCAT, simulation) des <strong>controllers</strong> (PID, trajectoires, diff drive, effort). C’est la meilleure base pour un déploiement pro, y compris sur robots réels certifiés.</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://control.ros.org/master/index.html">Documentation ros2_control</a></li>
+        <li><a href="https://control.ros.org/master/doc/ros2_control/ros2_control/doc/index.html">Concepts : Resource Manager, Controller Manager</a></li>
+        <li><a href="https://github.com/ros-controls/ros2_controllers">ros2_controllers (diff_drive, joint_trajectory, …)</a></li>
+      </ul>
+
+      <h2>Architecture (simplifié)</h2>
+      <ol>
+        <li><strong>URDF / xacro</strong> : décrit les joints et liens ; les interfaces nomment les joints commandables.</li>
+        <li><strong>Hardware interface</strong> : lit l’état (positions, vitesses) et écrit les commandes — réel ou plugin de simulation (<code>gz_ros2_control</code>).</li>
+        <li><strong>Controller manager</strong> : charge, démarre et arrête les contrôleurs ; expose des services ROS&nbsp;2.</li>
+        <li><strong>Controllers</strong> : par ex. <code>diff_drive_controller</code> souscrit à <code>cmd_vel</code> et produit les consignes roues.</li>
+      </ol>
+
+      <h2>Robot différentiel (concept)</h2>
+      <p>Pour une base mobile deux roues :</p>
+      <ul>
+        <li>Nav2 publie des twists sur <code>cmd_vel</code> (souvent <code>geometry_msgs/msg/TwistStamped</code> selon la config).</li>
+        <li>Le <strong>diff_drive_controller</strong> convertit en vitesses articulaires des roues.</li>
+        <li>La simulation ou le driver matériel applique ces vitesses et publie l’odométrie.</li>
+      </ul>
+
+      <h2>Commandes utiles</h2>
+      <pre class="code-block"><code>ros2 control list_hardware_interfaces
+ros2 control list_controllers
+ros2 service call /controller_manager/load_controller ...
+# Voir la doc pour load/configure selon votre version</code></pre>
+
+      <div class="callout"><strong>Pourquoi c’est la « meilleure plateforme » générique sous ROS&nbsp;2 :</strong> un même code de contrôleur peut passer du Gazebo au banc réel en changeant surtout la couche hardware — indispensable pour industrialiser.</div>
+
+      <div class="callout warn">Les noms de joints dans l’URDF doivent <strong>exactement</strong> correspondre à ceux du fichier YAML ros2_control — sinon le manager refuse de charger les contrôleurs.</div>
+
+      <p><a class="btn btn-ghost" href="tuto-05-gazebo-gz-ros.html">← Tuto 5</a> <a class="btn btn-primary" href="tuto-07-nav2-slam.html">Tuto 7 →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Charte pédagogique Nexus Forge Lab — prérequis, objectifs réalistes, maîtrise ROS 2 et limites du parcours." />
+  <title>Pédagogie &amp; objectifs · Nexus Forge Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo logo-with-mark" href="index.html">
+        <img class="logo-mark" src="assets/images/nexus-forge-lab-logo.png" width="44" height="44" alt="Nexus Forge Lab" />
+        <span class="logo-text-block">
+          <span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span>
+          <span class="logo-sub">Keba Faye, Founder</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Navigation">
+        <a href="index.html">Accueil</a>
+        <a href="tutorials/index.html">Tutoriels</a>
+        <a href="fondements.html">Fondements</a>
+        <a href="pedagogie.html" aria-current="page">Pédagogie</a>
+        <a href="index.html#stack-2026">Stack 2026</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden>
+      <a href="index.html">Accueil</a>
+      <a href="tutorials/index.html">Tutoriels</a>
+      <a href="fondements.html">Fondements</a>
+      <a href="pedagogie.html">Pédagogie</a>
+      <a href="index.html#stack-2026">Stack 2026</a>
+    </div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="index.html">Accueil</a> · Pédagogie</p>
+    <article class="tutorial-article">
+      <h1>Pédagogie : ce que ce lab permet — et ce qu’il ne remplace pas</h1>
+      <p class="lead">Transparence pédagogique : un bon parcours en ligne <strong>structure</strong> l’apprentissage et <strong>réduit</strong> le temps perdu ; il ne remplace ni la pratique prolongée sur machine, ni les cours universitaires de mathématiques et d’automatique, ni l’expérience sur robot réel.</p>
+
+      <h2 id="100">« Comprendre 100 % de la robotique moderne » — pourquoi ce n’est pas un objectif réaliste</h2>
+      <p>La robotique moderne couvre des <strong>sous-domaines</strong> qui sont chacun des carrières : manipulation (MoveIt, calibration), mobile (Nav2, SLAM), perception (vision, Lidar, apprentissage), drones sous contraintes aerodynamiques, robots humanoïdes, micro-ROS, temps réel dur, sécurité fonctionnelle, etc. Aucun cursus unique ne donne « 100 % » — les experts sont <strong>spécialisés</strong>.</p>
+      <p><strong>Ce que ce site vise :</strong> une <strong>maîtrise opérationnelle</strong> du socle logiciel ROS&nbsp;2 le plus répandu en recherche et industrie (communication, lancement, viz, simulation, contrôle, navigation), plus une <strong>carte des fondements</strong> mathématiques et automatiques pour lire la littérature et continuer seul.</p>
+
+      <h2 id="maitrise-ros">Un étudiant peut-il « maîtriser ROS » avec ce parcours ?</h2>
+      <p><strong>Oui, dans un sens précis :</strong> savoir créer des paquets, déboguer le graphe de nœuds, lancer et paramétrer une stack, lire les topics / TF / logs, intégrer Nav2 et ros2_control sur un robot documenté ou une simulation — c’est accessible en suivant les tutos + <strong>répétition</strong> sur projets personnels (mini-projets).</p>
+      <p><strong>Non, si « maîtriser » veut dire :</strong> tout résoudre sans doc, optimiser n’importe quelle stack sur matériel exotique, ou concevoir des algorithmes de recherche — cela demande des mois ou années de pratique au-delà des tutoriels.</p>
+
+      <h2 id="prerequis">Prérequis conseillés</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Domaine</th><th>Niveau minimum</th><th>Pour aller plus loin</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Linux / terminal</td><td>navigation fichiers, <code>apt</code>, variables d’environnement</td><td>scripts bash, systemd, réseau</td></tr>
+            <tr><td>Python</td><td>syntaxe, fonctions, imports, classes simples</td><td>async, tests, packaging</td></tr>
+            <tr><td>Math</td><td>trigonométrie, vecteurs, matrices</td><td>algèbre linéaire, probas (SLAM, Kalman)</td></tr>
+            <tr><td>Anglais technique</td><td>lecture doc ROS / erreurs stack</td><td>articles cs.RO</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="progression">Progression et charge de travail indicative</h2>
+      <p>Ordre des <a href="tutorials/index.html">tutoriels 1→7</a> : environ <strong>15 à 25 h</strong> de lecture + pratique si tout est refait sur machine (Ubuntu / ROS 2). La <a href="fondements.html">fiche fondements</a> ajoute <strong>3 à 6 h</strong>. Ce n’est que le début : un projet intégrateur (robot simulé ou réel) compte souvent <strong>40 h+</strong>.</p>
+
+      <h2 id="objectifs">Objectifs mesurables par tutoriel</h2>
+      <div class="table-wrap">
+        <table class="data-table" style="font-size: 0.85rem;">
+          <thead>
+            <tr><th>Tuto</th><th>Niveau</th><th>Temps</th><th>Après réussite, vous…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Débutant ROS 2</td><td>~2–3 h</td><td>… compilez et lancez votre premier nœud Python dans un workspace.</td></tr>
+            <tr><td>2</td><td>Débutant</td><td>~2–4 h</td><td>… choisissez topic / service / action et diagnostiquez avec la CLI.</td></tr>
+            <tr><td>3</td><td>Intermédiaire</td><td>~2–3 h</td><td>… orchestrez plusieurs nœuds avec un launch et des paramètres.</td></tr>
+            <tr><td>4</td><td>Intermédiaire</td><td>~2–4 h</td><td>… déboguez TF et RViz pour une base mobile.</td></tr>
+            <tr><td>5</td><td>Intermédiaire</td><td>~3–5 h</td><td>… reliez Gazebo (gz) au graphe ROS 2 via les ponts.</td></tr>
+            <tr><td>6</td><td>Avancé appliqué</td><td>~4–8 h</td><td>… comprenez la chaîne ros2_control pour une base différentielle.</td></tr>
+            <tr><td>7</td><td>Avancé appliqué</td><td>~4–10 h</td><td>… orientez-vous dans Nav2 / SLAM (réglages = projet à part).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="limites">Limites actuelles du site (honnêteté pédagogique)</h2>
+      <ul>
+        <li>Pas d’exercices notés ni de corrigés interactifs — à compléter par des mini-projets (ex. « publiez une odometry factice et visualisez-la »).</li>
+        <li>Pas de filme / pas à pas vidéo — le rythme dépend de l’étudiant.</li>
+        <li>MoveIt 2, micro-ROS, perception profonde, drones : <strong>non couverts</strong> en tutoriel dédié ; des liens externes sont dans la sidebar.</li>
+        <li>Chaque robot réel a son URDF, ses limites mécaniques et ses pilotes — la « maîtrise » finale se joue sur <strong>votre plateforme</strong>.</li>
+      </ul>
+
+      <h2 id="auto-eval">Comment savoir si vous progressez</h2>
+      <ol>
+        <li>Vous expliquez à quelqu’un <strong>à quoi sert</strong> un topic sans ouvrir la doc.</li>
+        <li>Vous résolvez un « rien ne s’affiche dans RViz » en vérifiant TF, fixed frame et horloge.</li>
+        <li>Vous lisez un <code>ros2 topic echo</code> / un log Nav2 et vous formulez une <strong>hypothèse</strong> de cause.</li>
+        <li>Vous reliez une équation de la page <a href="fondements.html">fondements</a> à un paramètre ou un comportement observé.</li>
+      </ol>
+
+      <p style="margin-top: 2rem;">
+        <a class="btn btn-primary" href="tutorials/tuto-01-workspace-pkg-python.html">Commencer le tuto 1</a>
+        <a class="btn btn-ghost" href="index.html#pedagogie">Encart sur l’accueil</a>
+      </p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Nexus Forge Lab</strong></p>
+      <p class="footer-founder">Keba Faye, Founder</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 4 · RViz2 &amp; TF2 · Nexus Forge Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html"><span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span><span class="logo-sub">Keba Faye, Founder</span></a>
+      <nav class="nav-main"><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 4</p>
+    <article class="tutorial-article">
+      <h1>RViz2 et TF2</h1>
+      <p class="tutorial-meta"><span>Jazzy</span> · <span>~30 min</span></p>
+      <p class="lead"><strong>RViz2</strong> est l’outil 3D de référence pour visualiser modèles de robots, nuages de points, trajectoires et transforms. <strong>TF2</strong> maintient l’arbre des repères (<code>map</code> → <code>odom</code> → <code>base_link</code> → capteurs). Sans TF cohérent, Nav2 et la perception ne peuvent pas fonctionner.</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/RViz-User-Guide/RViz-User-Guide.html">RViz User Guide</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html">TF2 tutorials</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/p/tf2_ros/">tf2_ros</a></li>
+      </ul>
+
+      <h2>Étapes</h2>
+      <ol class="steps">
+        <li>
+          <strong>Lancer RViz2</strong> (avec votre workspace sourcé si besoin) :
+          <pre class="code-block"><code>rviz2</code></pre>
+        </li>
+        <li>
+          <strong>Fixed Frame</strong> : dans le panneau « Global Options », choisissez un repère stable pour l’affichage — souvent <code>map</code> en navigation, ou <code>odom</code> en débogage local. Si le frame n’existe pas, l’affichage reste vide.
+        </li>
+        <li>
+          <strong>Ajouter des displays</strong> :
+          <ul>
+            <li><strong>TF</strong> : visualise l’arbre des repères.</li>
+            <li><strong>RobotModel</strong> : nécessite un robot publiant sur <code>/robot_description</code> (URDF).</li>
+            <li><strong>LaserScan</strong> : topic du lidar (ex. <code>/scan</code>).</li>
+            <li><strong>Path</strong> : trajectoire planifiée si exposée par Nav2.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Vérifier TF</strong> en ligne de commande :
+          <pre class="code-block"><code>ros2 run tf2_ros tf2_echo map base_link
+ros2 run tf2_tools view_frames   # génère frames.pdf dans le cwd</code></pre>
+        </li>
+        <li>
+          <strong>Sauvegarder une config RViz</strong> : <code>File → Save Config As</code> → fichier <code>.rviz</code> versionné dans votre paquet pour relancer la même vue (voir packages de démo pour l’intégration launch).
+        </li>
+      </ol>
+
+      <h2>Chaîne typique mobile</h2>
+      <p><code>map</code> ↔ <code>odom</code> (souvent mis à jour par la localisation AMCL ou SLAM) ; <code>odom</code> → <code>base_link</code> (odométrie) ; <code>base_link</code> → capteurs. RViz2 doit avoir un <strong>fixed frame</strong> présent dans cet arbre.</p>
+
+      <div class="callout warn">Si « No transform from … » apparaît : soit le nœud TF ne tourne pas, soit les timestamps ne matchent pas (problème d’horloge simulée vs réelle — voir tuto Gazebo).</div>
+
+      <p><a class="btn btn-ghost" href="tuto-03-launch-parameters.html">← Tuto 3</a> <a class="btn btn-primary" href="tuto-05-gazebo-gz-ros.html">Tuto 5 →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

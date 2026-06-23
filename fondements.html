@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Fondements scientifiques — cinématique différentielle, schéma de commande, bibliographie commentée. Nexus Forge Lab." />
+  <title>Fondements scientifiques · Nexus Forge Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo logo-with-mark" href="index.html">
+        <img class="logo-mark" src="assets/images/nexus-forge-lab-logo.png" width="44" height="44" alt="Nexus Forge Lab" />
+        <span class="logo-text-block">
+          <span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span>
+          <span class="logo-sub">Keba Faye, Founder</span>
+        </span>
+      </a>
+      <nav class="nav-main" aria-label="Navigation">
+        <a href="index.html">Accueil</a>
+        <a href="tutorials/index.html">Tutoriels</a>
+        <a href="fondements.html" aria-current="page">Fondements</a>
+        <a href="pedagogie.html">Pédagogie</a>
+      </nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden>
+      <a href="index.html">Accueil</a>
+      <a href="tutorials/index.html">Tutoriels</a>
+      <a href="fondements.html">Fondements</a>
+      <a href="pedagogie.html">Pédagogie</a>
+      <a href="index.html#stack-2026">Stack 2026</a>
+    </div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="index.html">Accueil</a> · Fondements scientifiques</p>
+
+    <article class="tutorial-article">
+      <h1>Fondements scientifiques</h1>
+      <p class="lead">Fiche de niveau <strong>master / début de doctorat</strong> : modèle cinématique d’un robot différentiel, structuration de la boucle de commande (lien avec Nav2 et <code>ros2_control</code>), puis <strong>bibliographie commentée</strong> par thème. À croiser avec les <a href="tutorials/index.html">tutoriels ROS 2</a>.</p>
+
+      <h2 id="cinematique">1 · Cinématique différentielle (roues motrices)</h2>
+      <p>On considère un robot plan avec deux roues motrices parallèles, rayon <em>r</em>, entraxe <em>L</em> entre les points de contact. Soit <em>ω<sub>l</sub></em>, <em>ω<sub>r</sub></em> les vitesses angulaires des roues (rad/s). Les vitesses linéaires au contact sont <em>v<sub>l</sub> = r ω<sub>l</sub></em>, <em>v<sub>r</sub> = r ω<sub>r</sub></em>.</p>
+
+      <h3>Repère monde — modèle unicycle</h3>
+      <p>Soit <em>(x, y, θ)</em> la pose du repère corps (souvent attaché à <code>base_link</code>) dans le repère monde. La cinématique <strong>non holonome</strong> s’écrit :</p>
+      <pre class="code-block math-block"><code>ẋ = v cos θ
+ẏ = v sin θ
+θ̇ = ω</code></pre>
+      <p>où <em>v</em> est la vitesse de marche avant du robot et <em>ω</em> la vitesse angulaire autour de l’axe vertical.</p>
+
+      <h3>Lien roues ↔ (v, ω)</h3>
+      <p>Pour la géométrie différentielle classique :</p>
+      <pre class="code-block math-block"><code>v = (r/2)(ω_r + ω_l)
+ω = (r/L)(ω_r − ω_l)</code></pre>
+      <p>Réciproquement (commande en vitesses de roues) :</p>
+      <pre class="code-block math-block"><code>ω_l = (v − (L/2)ω) / r
+ω_r = (v + (L/2)ω) / r</code></pre>
+
+      <div class="callout">
+        <strong>Lien ROS 2 :</strong> le topic <code>cmd_vel</code> transporte typiquement <code>geometry_msgs/Twist</code> avec <em>v = linear.x</em> et <em>ω = angular.z</em> (en unités SI). Le <code>diff_drive_controller</code> de <strong>ros2_control</strong> implémente précisément la conversion vers consignes articulaires — le tuto 6 reste opérationnel ; les formules ci-dessus en sont le <strong>modèle géométrique inverse</strong> instantané.
+      </div>
+
+      <h3>Matrice jacobienne (forme matricielle)</h3>
+      <p>En notant <strong>u</strong> = (ω<sub>l</sub>, ω<sub>r</sub>)<sup>T</sup>, on peut écrire (ẋ, ẏ, θ̇)<sup>T</sup> = <strong>J</strong>(θ) <strong>u</strong> avec un bloc dépendant de θ pour passer du corps au monde — d’où l’usage de la <strong>jacobienne</strong> en planification et contrôle (voir manipulation : même idée en dimension plus élevée).</p>
+
+      <h2 id="schema-commande">2 · Schéma de commande (chaîne perception → action)</h2>
+      <p>Vue système, la pile mobile sous ROS 2 peut se lire comme une cascade de boucles — les noms de nœuds changent selon le robot, mais la <strong>structure</strong> reste :</p>
+
+      <pre class="code-block diagram-ascii" aria-label="Schéma bloc texte"><code>  ┌─────────────┐    ┌──────────────┐    ┌────────────────┐
+  │ Carte / SLAM │───►│ Localisation │───►│   Nav2         │
+  │ (occupancy)  │    │ (AMCL / EKF) │    │ planner+ctrl   │
+  └─────────────┘    └──────────────┘    └───────┬────────┘
+        ▲                      ▲                  │ cmd_vel
+        │ scan, IMU            │ TF: map→odom     ▼
+        │                      │           ┌─────────────┐
+        └──────────────────────┴──────────►│ ros2_control│
+                                           │ diff_drive  │
+                                           └──────┬──────┘
+                                                  │ τ roues / vitesses
+                                                  ▼
+                                           ┌─────────────┐
+                                           │  Plateforme │
+                                           │  (réel / gz) │
+                                           └─────────────┘</code></pre>
+
+      <ul>
+        <li><strong>Nav2</strong> résout planification + suivi de trajectoire et produit un twist de référence (souvent borné par des paramètres de sécurité).</li>
+        <li><strong>ros2_control</strong> assure la <strong>régulation</strong> bas niveau (suivi de vitesse / effort selon interface matérielle).</li>
+        <li>Les écarts modèle / glissement se voient surtout sur l’odométrie — d’où l’intérêt du SLAM / AMCL pour refermer la boucle sur la carte.</li>
+      </ul>
+
+      <h2 id="biblio">3 · Bibliographie commentée (par thème)</h2>
+      <p>Ouvrages et articles de référence — à utiliser en complément des tutoriels logiciels.</p>
+
+      <h3>Robotique mobile &amp; planification</h3>
+      <ul class="bib-list">
+        <li>
+          <span class="bib-ref">S. LaValle, <em>Planning Algorithms</em></span> — disponible en ligne. Très clair sur géométrie, graphes, RRT, visibilité. Base idéale pour comprendre ce que font les planificateurs derrière Nav2.
+        </li>
+        <li>
+          <span class="bib-ref">R. Siegwart et al., <em>Introduction to Autonomous Mobile Robots</em></span> — panorama des capteurs, localisation, navigation ; niveau undergraduate / début master.
+        </li>
+      </ul>
+
+      <h3>Estimation &amp; SLAM</h3>
+      <ul class="bib-list">
+        <li>
+          <span class="bib-ref">S. Thrun, W. Burgard, D. Fox, <em>Probabilistic Robotics</em></span> — référence pour filtres de Bayes, Kalman, particules, SLAM probabiliste. Incontournable pour lire les hypothèses de bruit dans AMCL / slam_toolbox.
+        </li>
+        <li>
+          <span class="bib-ref">T. Barfoot, <em>State Estimation for Robotics</em></span> — traitement moderne des groupes de Lie pour estimation (SE(3)), utile au-delà du 2D.
+        </li>
+      </ul>
+
+      <h3>Automatique</h3>
+      <ul class="bib-list">
+        <li>
+          <span class="bib-ref">K. Åström &amp; R. Murray, <em>Feedback Systems</em></span> (ouvrage en ligne) — stabilité, boucles, retards ; complété par un cours MPC pour aller vers la commande prédictive utilisée en robotique industrielle avancée.
+        </li>
+      </ul>
+
+      <h3>Manipulation &amp; géométrie</h3>
+      <ul class="bib-list">
+        <li>
+          <span class="bib-ref">R. Murray, Z. Li, S. Sastry, <em>A Mathematical Introduction to Robotic Manipulation</em></span> — SE(3), twists, jacobienne ; pont naturel vers MoveIt 2 et le contrôle en effort.
+        </li>
+      </ul>
+
+      <h3>Vision &amp; apprentissage</h3>
+      <ul class="bib-list">
+        <li>
+          <span class="bib-ref">S. Prince, <em>Understanding Deep Learning</em></span> (2023, en accès libre) — bases des réseaux pour la perception ; à combiner avec les contraintes temps réel ROS 2.
+        </li>
+      </ul>
+
+      <div class="callout warn">Les éditions et URLs exactes évoluent : vérifiez la disponibilité dans votre bibliothèque ou sur les sites des éditeurs / auteurs pour les versions PDF légitimes.</div>
+
+      <p style="margin-top: 2rem;">
+        <a class="btn btn-primary" href="index.html#fondements">Résumé sur l’accueil</a>
+        <a class="btn btn-ghost" href="tutorials/tuto-06-ros2-control.html">Tuto ros2_control</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Nexus Forge Lab</strong></p>
+      <p class="footer-founder">Keba Faye, Founder</p>
+      <p class="footer-meta">Fiche scientifique — niveau indicatif</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

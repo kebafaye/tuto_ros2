@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 7 · Nav2 &amp; SLAM · Nexus Forge Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html"><span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span><span class="logo-sub">Keba Faye, Founder</span></a>
+      <nav class="nav-main"><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 7</p>
+    <article class="tutorial-article">
+      <h1>Nav2 et slam_toolbox — vue d’ensemble</h1>
+      <p class="tutorial-meta"><span>Navigation 2</span> · <span>~45 min lecture</span></p>
+      <p class="lead"><strong>Nav2</strong> est la pile de navigation autonome standard ROS&nbsp;2 (planification globale / locale, récupération, comportements). <strong>slam_toolbox</strong> fournit SLAM 2D en ligne et pose-graph pour cartographier l’environnement. Ce tuto donne l’<strong>ordre des briques</strong> et les liens pour aller plus loin — la configuration exacte dépend du robot et des launch officiels du fabricant.</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://navigation.ros.org/">Nav2 — Documentation</a></li>
+        <li><a href="https://github.com/SteveMacenski/slam_toolbox">slam_toolbox</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Advanced/Nav2/Nav2-Main.html">ROS 2 doc — Nav2</a></li>
+      </ul>
+
+      <h2>Chaîne fonctionnelle</h2>
+      <ol class="steps">
+        <li><strong>Capteurs</strong> : lidar 2D (<code>/scan</code>), éventuellement IMU pour l’AMCL.</li>
+        <li><strong>TF</strong> : <code>map</code> → <code>odom</code> → <code>base_link</code> ; le SLAM ou l’AMCL publie une partie de cette chaîne.</li>
+        <li><strong>Carte</strong> : grille d’occupation (<code>nav_msgs/OccupancyGrid</code>) produite par SLAM ou chargée depuis fichier.</li>
+        <li><strong>Localisation</strong> : AMCL (localisation dans une carte connue) vs SLAM (carto + pose simultanés).</li>
+        <li><strong>Nav2</strong> : action <code>NavigateToPose</code> ; le planner produit un chemin ; le controller suit <code>cmd_vel</code>.</li>
+        <li><strong>ros2_control</strong> : exécute le mouvement (tuto 6).</li>
+      </ol>
+
+      <h2>Modes courants</h2>
+      <ul>
+        <li><strong>SLAM en exploration</strong> : lancer slam_toolbox en mode asynchrone / lifelong selon besoin ; enregistrer la carte (<code>map_saver</code>).</li>
+        <li><strong>Navigation dans une carte fixe</strong> : charger la carte + AMCL + Nav2 ; fournir un goal via RViz ou API d’action.</li>
+      </ul>
+
+      <h2>Vérifications rapides</h2>
+      <pre class="code-block"><code>ros2 topic echo /scan --once
+ros2 action list   # doit lister navigate_to_pose si Nav2 est up
+ros2 lifecycle nodes   # Nav2 utilise des nœuds lifecycle</code></pre>
+
+      <div class="callout warn">Nav2 est sensible aux frames et à la cohérence temporelle — si le robot « saute » dans RViz, vérifiez d’abord TF et <code>/clock</code> en simulation avant de tuner les YAML.</div>
+
+      <h2>Poursuivre</h2>
+      <p>Approfondir : réglage des coûts du planner, algorithmes de récupération (Recovery), comportements BT (Behavior Tree), et intégration capteurs 3D pour la planification multi-niveaux (packages communautaires).</p>
+
+      <p><a class="btn btn-ghost" href="tuto-06-ros2-control.html">← Tuto 6</a> <a class="btn btn-primary" href="../index.html#journal">Retour à l’accueil</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

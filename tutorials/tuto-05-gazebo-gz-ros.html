@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 5 · Gazebo Harmonic &amp; ros_gz · Nexus Forge Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html"><span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span><span class="logo-sub">Keba Faye, Founder</span></a>
+      <nav class="nav-main"><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 5</p>
+    <article class="tutorial-article">
+      <h1>Gazebo Harmonic (gz-sim) et ros_gz</h1>
+      <p class="tutorial-meta"><span>Jazzy + Harmonic</span> · <span>~35 min</span></p>
+      <p class="lead">La ligne <strong>Gazebo</strong> moderne (Ignition → gz) s’interface avec ROS&nbsp;2 via le pont <strong>ros_gz_bridge</strong> : topics, services et actions peuvent être relayés entre le monde gz et le graphe ROS&nbsp;2. Sous Jazzy, on vise <strong>Gazebo Harmonic</strong> (compatibilité vérifier sur la matrice officielle ROS / Gazebo).</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://gazebosim.org/docs/harmonic/get_started/">Gazebo Harmonic — Get Started</a></li>
+        <li><a href="https://github.com/gazebosim/ros_gz">ros_gz (bridge, spawn, etc.)</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Advanced/Simulators/Gazebo/Gazebo.html">ROS 2 doc — Gazebo</a></li>
+      </ul>
+
+      <h2>Idée du pont</h2>
+      <p>gz publie des messages natifs (protobuf / types gz) ; le <strong>parameter_bridge</strong> ou les nœuds <code>ros_gz_bridge</code> convertissent vers des types ROS&nbsp;2 (<code>sensor_msgs</code>, <code>geometry_msgs</code>, etc.). Vous retrouvez alors les topics dans <code>ros2 topic list</code> comme n’importe quel autre nœud.</p>
+
+      <h2>Étapes (schéma générique)</h2>
+      <ol class="steps">
+        <li>
+          <strong>Installer</strong> les paquets pour votre distro (noms indicatifs, à vérifier avec <code>apt search ros-jazzy ros-gz</code>) :
+          <pre class="code-block"><code>sudo apt update
+sudo apt install ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-sim</code></pre>
+        </li>
+        <li>
+          <strong>Lancer la simulation</strong> : souvent via un fichier launch fourni par le robot (ex. TurtleBot3, custom). Le monde <code>.sdf</code> ou workflow gz définit obstacles, capteurs, gravité.
+        </li>
+        <li>
+          <strong>Pont d’horloge</strong> : pour synchroniser TF et capteurs, utilisez le bridge d’horloge <code>/clock</code> si documenté dans votre stack — sinon les messages peuvent être rejetés par TF (horodatage incohérent).
+        </li>
+        <li>
+          <strong>Vérifier</strong> :
+          <pre class="code-block"><code>ros2 topic list
+gz topic -l   # côté Gazebo (CLI gz)</code></pre>
+        </li>
+        <li>
+          <strong>RViz2</strong> : connectez les displays aux topics pontés (LaserScan, Image, Odometry selon votre scène).
+        </li>
+      </ol>
+
+      <div class="callout"><strong>Alternative haut de gamme :</strong> <a href="https://developer.nvidia.com/isaac-sim">NVIDIA Isaac Sim</a> avec bridges ROS&nbsp;2 pour rendu physique et capteurs — utile en R&amp;D, plus lourd en GPU. <strong>Webots</strong> reste une option légère pour l’enseignement.</div>
+
+      <div class="callout warn">Les noms de topics gz changent selon la version du modèle SDF — toujours vérifier avec <code>gz topic -l</code> avant de configurer le bridge.</div>
+
+      <p><a class="btn btn-ghost" href="tuto-04-rviz2-tf.html">← Tuto 4</a> <a class="btn btn-primary" href="tuto-06-ros2-control.html">Tuto 6 →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

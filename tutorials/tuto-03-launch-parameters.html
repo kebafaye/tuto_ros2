@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tuto 3 · Launch &amp; paramètres · Nexus Forge Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner tutorial-header">
+      <a class="logo" href="../index.html"><span class="logo-title">Nexus Forge <span class="logo-accent">Lab</span></span><span class="logo-sub">Keba Faye, Founder</span></a>
+      <nav class="nav-main"><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></nav>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div id="nav-drawer" class="nav-drawer" hidden><a href="../index.html">Accueil</a><a href="index.html">Tutoriels</a></div>
+  </header>
+
+  <main id="contenu" class="doc-main" style="max-width: 52rem; margin: 0 auto; padding: 2rem 1.5rem 4rem;">
+    <p class="breadcrumb"><a href="../index.html">Accueil</a> · <a href="index.html">Tutoriels</a> · Tuto 3</p>
+    <article class="tutorial-article">
+      <h1>Fichiers launch et paramètres</h1>
+      <p class="tutorial-meta"><span>Jazzy</span> · <span>~25 min</span></p>
+      <p class="lead">Les fichiers <strong>launch Python</strong> (<code>.launch.py</code>) orchestrent plusieurs nœuds, remappings et fichiers de paramètres YAML. C’est le standard ROS&nbsp;2 pour remplacer les anciens launch XML ROS&nbsp;1.</p>
+
+      <h2>Références officielles</h2>
+      <ul class="doc-links">
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Creating-Launch-Files.html">Creating launch files</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-CPP.html">Parameters (concept)</a></li>
+        <li><a href="https://docs.ros.org/en/jazzy/p/launch/">Package launch</a></li>
+      </ul>
+
+      <h2>Concepts</h2>
+      <ul>
+        <li><strong>LaunchDescription</strong> : liste d’actions (Node, IncludeLaunchDescription, DeclareLaunchArgument, etc.).</li>
+        <li><strong>Remapping</strong> : <code>remappings=[('old_topic', 'new_topic')]</code> pour connecter des nœuds sans réécrire leur code.</li>
+        <li><strong>Paramètres</strong> : chargés depuis YAML ou passés au constructeur <code>Node(parameters=[...])</code>.</li>
+      </ul>
+
+      <h2>Exemple : <code>bringup_minimal.launch.py</code></h2>
+      <p>Placez le fichier dans le dossier <code>launch/</code> de votre paquet et déclarez-le dans <code>setup.py</code> (<code>data_files</code>) pour qu’il soit installé.</p>
+      <pre class="code-block"><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    return LaunchDescription([
+        Node(
+            package='nexus_tutorial_py',
+            executable='talker',
+            name='talker',
+            output='screen',
+            remappings=[('chatter', '/my_chatter')],
+        ),
+        Node(
+            package='nexus_tutorial_py',
+            executable='listener',  # à créer
+            name='listener',
+            output='screen',
+            remappings=[('chatter', '/my_chatter')],
+        ),
+    ])</code></pre>
+
+      <h2>Lancer</h2>
+      <pre class="code-block"><code>ros2 launch nexus_tutorial_py bringup_minimal.launch.py</code></pre>
+
+      <h2>Paramètres YAML (schéma)</h2>
+      <pre class="code-block"><code># config/params.yaml
+talker:
+  ros__parameters:
+    publish_rate: 2.0
+    message_prefix: "Nexus"</code></pre>
+      <p>Puis dans le launch : <code>Node(..., parameters=[os.path.join(pkg_share, 'config', 'params.yaml')])</code> en important <code>os</code> et en résolvant le chemin du paquet avec <code>get_package_share_directory</code> (voir doc officielle pour le pattern complet).</p>
+
+      <div class="callout warn">Les namespaces (<code>namespace='robot1'</code>) préfixent topics et services pour multi-robots — indispensable avant de déployer Nav2 sur plusieurs agents.</div>
+
+      <p><a class="btn btn-ghost" href="tuto-02-topics-services-actions.html">← Tuto 2</a> <a class="btn btn-primary" href="tuto-04-rviz2-tf.html">Tuto 4 →</a></p>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><p class="footer-meta">Nexus Forge Lab</p></div></footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
